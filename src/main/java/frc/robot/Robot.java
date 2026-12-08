@@ -20,7 +20,7 @@ public class Robot extends TimedRobot {
     XboxController controller = new XboxController(0);
     DriveSubsystem driveSubsystem = new DriveSubsystem();
     ArmSubsystem armSubsystem = new ArmSubsystem();
-    //GrabberSubsystem grabberSubsystem = new GrabberSubsystem();
+    GrabberSubsystem grabberSubsystem = new GrabberSubsystem();
 
   /**
    * This function is run when the robot is first started up and should be used for any
@@ -53,12 +53,10 @@ public class Robot extends TimedRobot {
     driveSubsystem.drive(controller.getLeftY(), controller.getLeftX(), controller.getLeftTriggerAxis());
     armSubsystem.moveArm(controller.getRightY());
 
-    /*
     if (controller.getRightBumperButtonPressed())
     {
         grabberSubsystem.toggle();
     }
-    */
   }
 
   /** This function is called once when the robot is disabled. */

@@ -35,8 +35,8 @@ public class ArmSubsystem extends SubsystemBase
         MalfunctionBoard.writeData("armpos", new MBDouble(armEncoder.getPosition()));
         MalfunctionBoard.writeData("arminput", new MBDouble(input));
 
-        if (input > Constants.kEpsilon) raiseArm(input);
-        else if (input < -Constants.kEpsilon) lowerArm(input);
+        if (input < -Constants.kEpsilon) raiseArm(input);
+        else if (input > Constants.kEpsilon) lowerArm(input);
     }
 
     public void raiseArm(double input)

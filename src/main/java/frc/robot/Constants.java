@@ -39,19 +39,18 @@ public final class Constants
         public static final int kGrabberServoID = 0;
 
         public static final double kReleaseAngle = 0.0;
-        public static final double kGrabAngle = 0.5;
+        public static final double kGrabAngle = 180.0;
     }
 
     public static final class ArmConstants
     {
         public static final int kArmMotorID = 1;
 
-        public static final double kMinAngle = 0.1;
-        public static final double kMaxAngle = 0.55;
-        public static final double kBallAngle = 0.195;
+        public static final double kMinAngle = 0.075;
+        public static final double kMaxAngle = 0.3;
 
-        public static final double kArmSpeed = 0.05;
-        public static final double kDecayStartAngle = 0.2;
+        public static final double kArmSpeed = 0.4;
+        public static final double kDecayStartAngle = 0.075;
 
         public static final double kArmDeadband = 0.1;
 
@@ -62,6 +61,7 @@ public final class Constants
             kArmMotorConfig.smartCurrentLimit(50);
             kArmMotorConfig.inverted(true);
             kArmMotorConfig.idleMode(IdleMode.kBrake);
+            kArmMotorConfig.absoluteEncoder.inverted(true);
         }
     }
 }

@@ -14,13 +14,12 @@ public class GrabberSubsystem extends SubsystemBase
     public GrabberSubsystem()
     {
         grabberServo = new Servo(GrabberConstants.kGrabberServoID);
-        grabberServo.set(GrabberConstants.kReleaseAngle);
-        
+        grabberServo.setAngle(GrabberConstants.kReleaseAngle);
     }
 
     public void toggle()
     {
-        grabberServo.set(closed ? GrabberConstants.kReleaseAngle : GrabberConstants.kGrabAngle);
+        grabberServo.setAngle(closed ? GrabberConstants.kReleaseAngle : GrabberConstants.kGrabAngle);
         closed = !closed;
     }
 }
