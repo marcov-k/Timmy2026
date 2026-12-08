@@ -46,8 +46,9 @@ public final class Constants
     {
         public static final int kArmMotorID = 1;
 
-        public static final double kMinAngle = 0.075;
-        public static final double kMaxAngle = 0.3;
+        public static final double kMinAngle = 0.025;
+        public static final double kMaxAngle = 0.775;
+        public static final double kRestAngle = 0.775;
 
         public static final double kArmSpeed = 0.4;
         public static final double kDecayStartAngle = 0.075;

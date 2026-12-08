@@ -51,7 +51,14 @@ public class Robot extends TimedRobot {
   public void teleopPeriodic()
   {
     driveSubsystem.drive(controller.getLeftY(), controller.getLeftX(), controller.getLeftTriggerAxis());
-    armSubsystem.moveArm(controller.getRightY());
+
+    if (controller.getYButtonPressed())
+    {
+        armSubsystem.goToRest();
+    }
+    armSubsystem.stickInput(controller.getRightY());
+
+    armSubsystem.moveArm();
 
     if (controller.getRightBumperButtonPressed())
     {

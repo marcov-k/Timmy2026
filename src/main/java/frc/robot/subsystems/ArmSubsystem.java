@@ -20,6 +20,9 @@ public class ArmSubsystem extends SubsystemBase
     SparkMax armMotor;
     AbsoluteEncoder armEncoder;
 
+    double targetPosition;
+    double throttle = 0.0;
+
     public ArmSubsystem()
     {
         armMotor = new SparkMax(ArmConstants.kArmMotorID, MotorType.kBrushless);
@@ -28,60 +31,46 @@ public class ArmSubsystem extends SubsystemBase
         armEncoder = armMotor.getAbsoluteEncoder();
     }
 
-    public void moveArm(double input)
+    public void goToRest()
+    {
+        targetPosition = ArmConstants.kRestAngle;
+        throttle = 1.0;
+    }
+
+    public void stickInput(double input)
     {
         input = MathUtil.applyDeadband(input, ArmConstants.kArmDeadband);
+        if (Math.abs(input) < Constants.kEpsilon) return;
+        throttle = Math.abs(input);
 
+        if (input < -Constants.kEpsilon) targetPosition = ArmConstants.kMaxAngle;
+        else if (input > Constants.kEpsilon) targetPosition = ArmConstants.kMinAngle;
+    }
+
+    public void moveArm()
+    {
         MalfunctionBoard.writeData("armpos", new MBDouble(armEncoder.getPosition()));
-        MalfunctionBoard.writeData("arminput", new MBDouble(input));
+        MalfunctionBoard.writeData("arminput", new MBDouble(throttle));
 
-        if (input < -Constants.kEpsilon) raiseArm(input);
-        else if (input > Constants.kEpsilon) lowerArm(input);
-    }
-
-    public void raiseArm(double input)
-    {
-        double pos = armEncoder.getPosition();
-        if (pos >= ArmConstants.kMaxAngle)
+        if (Math.abs(throttle) < Constants.kEpsilon)
         {
-            armMotor.set(0.0);
+            armMotor.stopMotor();
             return;
         }
 
-        double dist = ArmConstants.kMaxAngle - pos;
-        double speed = ArmConstants.kArmSpeed * input;
-
-        if (dist > ArmConstants.kDecayStartAngle)
-        {
-            armMotor.set(speed);
-        }
-        else
-        {
-            speed *= (dist / ArmConstants.kDecayStartAngle);
-            armMotor.set(speed);
-        }
-    }
-
-    public void lowerArm(double input)
-    {
         double pos = armEncoder.getPosition();
-        if (pos <= ArmConstants.kMinAngle)
+
+        double speed = ArmConstants.kArmSpeed * throttle;
+        if (pos < targetPosition) speed *= -1;
+
+        double dist = Math.abs(armEncoder.getPosition() - targetPosition);
+        if (dist < Constants.kEpsilon)
         {
-            armMotor.set(0.0);
+            armMotor.stopMotor();
             return;
         }
+        if (dist <= ArmConstants.kDecayStartAngle) speed *= dist / ArmConstants.kDecayStartAngle;
 
-        double dist = pos - ArmConstants.kMinAngle;
-        double speed = ArmConstants.kArmSpeed * input;
-
-        if (dist > ArmConstants.kDecayStartAngle)
-        {
-            armMotor.set(speed);
-        }
-        else
-        {
-            speed *= (dist / ArmConstants.kDecayStartAngle);
-            armMotor.set(speed);
-        }
+        armMotor.set(speed);
     }
 }
