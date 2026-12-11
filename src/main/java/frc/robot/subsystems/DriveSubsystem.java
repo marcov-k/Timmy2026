@@ -22,6 +22,7 @@ public class DriveSubsystem extends SubsystemBase
     SparkMax backRightMotor;
     SparkMax backLeftMotor;
 
+    @SuppressWarnings("removal")
     public DriveSubsystem()
     {
         frontLeftMotor = new SparkMax(DriveConstants.kFrontLeftMotorID, MotorType.kBrushless);

@@ -60,7 +60,7 @@ public class Robot extends TimedRobot {
 
     armSubsystem.moveArm();
 
-    if (controller.getRightBumperButtonPressed())
+    if (controller.getRightBumperButtonReleased())
     {
         grabberSubsystem.toggle();
     }

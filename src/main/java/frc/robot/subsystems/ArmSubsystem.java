@@ -23,6 +23,7 @@ public class ArmSubsystem extends SubsystemBase
     double targetPosition;
     double throttle = 0.0;
 
+    @SuppressWarnings("removal")
     public ArmSubsystem()
     {
         armMotor = new SparkMax(ArmConstants.kArmMotorID, MotorType.kBrushless);

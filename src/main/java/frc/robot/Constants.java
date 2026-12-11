@@ -38,8 +38,8 @@ public final class Constants
     {
         public static final int kGrabberServoID = 0;
 
-        public static final double kReleaseAngle = 0.0;
-        public static final double kGrabAngle = 180.0;
+        public static final double kReleaseAngle = 5.0;
+        public static final double kGrabAngle = 145.0;
     }
 
     public static final class ArmConstants
